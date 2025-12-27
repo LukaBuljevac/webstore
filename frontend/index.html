@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Najbolja tech oprema</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Početna</a></li>
+                <li class="cart-link">
+                    <a href="#" onclick="showCart()">
+                        🛒 Košarica
+                        <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                    </a>
+                </li>
+                <li id="ordersLink" style="display: none;"><a href="#" onclick="showMyOrders()">Moje narudžbe</a></li>
+                <li id="adminLink" style="display: none;"><a href="admin.html">Admin Panel</a></li>
+                <li id="loginLink"><a href="login.html">Prijava</a></li>
+                <li id="registerLink"><a href="register.html">Registracija</a></li>
+                <li id="userInfo" style="display: none;">
+                    <span id="username"></span>
+                    <a href="#" onclick="logout()" style="margin-left: 1rem;">Odjava</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Dobrodošli u TechShop</h1>
+            <p>Vaša destinacija za najnoviju tehnologiju i opremu</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Pretraži proizvode...">
+                <select id="categoryFilter">
+                    <option value="">Sve kategorije</option>
+                </select>
+                <button class="btn btn-primary" onclick="filterProducts()">Pretraži</button>
+            </div>
+        </div>
+
+        <div id="messageContainer"></div>
+        
+        <div id="loadingIndicator" class="loading" style="display: none;">
+            Učitavanje proizvoda...
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Modal za narudžbu -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Naruči proizvod</h2>
+                <button class="modal-close" onclick="closeOrderModal()">×</button>
+            </div>
+            <div id="orderModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal za košaricu -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Košarica</h2>
+                <button class="modal-close" onclick="closeCart()">×</button>
+            </div>
+            <div id="cartModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal za prikaz narudžbi -->
+    <div id="ordersModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Moje narudžbe</h2>
+                <button class="modal-close" onclick="closeOrdersModal()">×</button>
+            </div>
+            <div id="ordersModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

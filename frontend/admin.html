@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - TechShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TechShop</a>
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Početna</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+                <li id="userInfo">
+                    <span id="username"></span>
+                    <a href="#" onclick="logout()" style="margin-left: 1rem;">Odjava</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin-bottom: 2rem;">Admin Panel</h1>
+
+        <div id="messageContainer"></div>
+
+        <!-- Upravljanje proizvodima -->
+        <div class="admin-section">
+            <h2>Upravljanje proizvodima</h2>
+            <div class="admin-actions">
+                <button class="btn btn-primary" onclick="openProductModal()">Dodaj novi proizvod</button>
+            </div>
+
+            <div id="productsLoading" class="loading" style="display: none;">Učitavanje...</div>
+            
+            <div class="table-container">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Naziv</th>
+                            <th>Kategorija</th>
+                            <th>Cijena</th>
+                            <th>Stanje</th>
+                            <th>Akcije</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pregled narudžbi -->
+        <div class="admin-section">
+            <h2>Pregled narudžbi</h2>
+            
+            <div id="ordersLoading" class="loading" style="display: none;">Učitavanje...</div>
+            
+            <div class="table-container">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Korisnik</th>
+                            <th>Proizvod</th>
+                            <th>Količina</th>
+                            <th>Ukupno</th>
+                            <th>Status</th>
+                            <th>Datum</th>
+                            <th>Akcije</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal za proizvod -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Dodaj proizvod</h2>
+                <button class="modal-close" onclick="closeProductModal()">×</button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="productName">Naziv proizvoda</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Opis</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Cijena (€)</label>
+                    <input type="number" id="productPrice" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStock">Stanje na skladištu</label>
+                    <input type="number" id="productStock" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Kategorija</label>
+                    <select id="productCategory" required>
+                        <option value="laptops">Laptops</option>
+                        <option value="phones">Phones</option>
+                        <option value="monitors">Monitors</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="audio">Audio</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">URL slike</label>
+                    <input type="url" id="productImage" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Odustani</button>
+                    <button type="submit" class="btn btn-primary">Spremi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
